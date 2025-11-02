@@ -1,0 +1,407 @@
+/* Canonical unified stylesheet for the project */
+:root {
+  --color-primary: #7B3FE4;
+  --color-primary-dark: #6A2BD8;
+  --color-gradient-start: #7B3FE4;
+  --color-gradient-end: #6A2BD8;
+  --color-text-light: #ffffff;
+  --color-text-dark: #1a1a1a;
+  --color-bg-light: #F8F9FA;
+  --color-border: #e8ecf0;
+  --font-family-primary: 'Inter', 'Arial', sans-serif;
+  --border-radius-buttons: 10px;
+  --spacing-unit: 8px;
+  --elevation-1: 0 2px 8px rgba(16,24,40,0.04);
+  --elevation-2: 0 8px 24px rgba(16,24,40,0.08);
+}
+
+/* Reset & base */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-family-primary);
+  color: var(--color-text-dark);
+  background: var(--color-bg-light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+}
+
+/* Container */
+.container { max-width: 1100px; margin: 28px auto; padding: 20px; }
+.page { max-width: 1100px; margin: 28px auto; padding: 12px; }
+.card { background: #fff; border: 1px solid var(--color-border); border-radius: 12px; padding: 16px; box-shadow: var(--elevation-1); }
+
+/* Typography */
+h1 { margin: 0 0 8px 0; font-size: 1.6rem; }
+.muted { color: rgba(46,46,46,0.6); font-size: 0.95rem; }
+
+/* Buttons & forms */
+button, input[type="submit"], a.btn, .btn, .action-btn, .btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 18px; border-radius: 10px; font-weight:700; font-size:0.95rem; cursor:pointer; text-decoration:none; transition: transform .16s ease, box-shadow .16s ease; }
+.btn-primary { background: linear-gradient(90deg, var(--color-gradient-start), var(--color-gradient-end)); color: var(--color-text-light); border: none; }
+
+/* Responsive tweaks */
+@media (max-width: 780px) { .content-header { flex-direction: column; align-items: stretch; gap: 10px; } .btn-create { width:100%; } }
+
+/* Estilos para módulo Tratamientos */
+
+/* Contenedor principal */
+.treatments-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Header de tratamientos */
+.treatments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.treatments-header h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+/* Contenedor de módulo */
+.module-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e8ecf0;
+  margin-bottom: 20px;
+}
+
+/* Tabla */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table thead th {
+  text-align: left;
+  padding: 14px 16px;
+  color: #555;
+  font-weight: 700;
+  border-bottom: 1px solid #e8ecf0;
+  background: #fafbfc;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.table tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e8ecf0;
+  vertical-align: middle;
+  color: #1a1a1a;
+  font-size: 0.95rem;
+}
+
+.table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background: #fafbfc;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Campos del formulario */
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #1a1a1a;
+  font-size: 0.95rem;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.field input[type="datetime-local"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e8ecf0;
+  background: #fafbfc;
+  font-size: 0.95rem;
+  color: #1a1a1a;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: #7b3fe4;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(123, 63, 228, 0.1);
+}
+
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Buttons are centralized in base.css (global design) */
+
+/* Acciones */
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.action-btn { display:inline-flex; align-items:center; gap:8px; }
+
+/* Formulario de tratamientos */
+.treatments-form {
+  background: transparent;
+  padding: 0;
+  border-radius: 10px;
+}
+
+/* Grid de formulario */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.form-grid .field-full {
+  grid-column: 1 / -1;
+}
+
+/* Categorías de tratamiento */
+.treatment-category {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.treatment-category.general {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.treatment-category.preventive {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.treatment-category.restorative {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.treatment-category.surgical {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.treatment-category.cosmetic {
+  background: #f3e8ff;
+  color: #6b21a8;
+}
+
+/* Precio destacado */
+.treatment-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #7b3fe4;
+}
+
+/* Duración del tratamiento */
+.treatment-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: #fafbfc;
+  border-radius: 6px;
+  border: 1px solid #e8ecf0;
+  font-size: 0.85rem;
+  color: #555;
+  font-weight: 600;
+}
+
+.treatment-duration::before {
+  content: '⏱️';
+  font-size: 14px;
+}
+
+/* Lista de tratamientos */
+.treatments-list {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e8ecf0;
+  overflow: hidden;
+}
+
+/* Card de tratamiento (vista alternativa) */
+.treatment-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e8ecf0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  margin-bottom: 16px;
+  transition: all 0.2s ease;
+}
+
+.treatment-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.treatment-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.treatment-card p {
+  margin: 0 0 12px 0;
+  color: #555;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.treatment-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e8ecf0;
+}
+
+/* Acciones del formulario */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e8ecf0;
+}
+
+/* Búsqueda de tratamientos */
+.treatments-search {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.treatments-search .search-input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #e8ecf0;
+  background: #fafbfc;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.treatments-search .search-input::placeholder {
+  color: #999;
+}
+
+.treatments-search .search-input:focus {
+  outline: none;
+  border-color: #7b3fe4;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(123, 63, 228, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .treatments-container {
+    padding: 12px;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody td {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+  }
+
+  .table tbody td:first-child {
+    padding-top: 14px;
+    font-weight: 700;
+    color: #7b3fe4;
+  }
+
+  .table tbody td:last-child {
+    padding-bottom: 14px;
+  }
+
+  .table tbody tr {
+    border-bottom: 2px solid #e8ecf0;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .action-btn {
+    min-width: auto;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    text-align: center;
+  }
+
+  .treatments-search {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .treatments-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

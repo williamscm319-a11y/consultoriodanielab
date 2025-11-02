@@ -1,0 +1,585 @@
+/* Canonical unified stylesheet for the project */
+:root {
+  --color-primary: #7B3FE4;
+  --color-primary-dark: #6A2BD8;
+  --color-gradient-start: #7B3FE4;
+  --color-gradient-end: #6A2BD8;
+  --color-text-light: #ffffff;
+  --color-text-dark: #1a1a1a;
+  --color-bg-light: #F8F9FA;
+  --color-border: #e8ecf0;
+  --font-family-primary: 'Inter', 'Arial', sans-serif;
+  --border-radius-buttons: 10px;
+  --spacing-unit: 8px;
+  --elevation-1: 0 2px 8px rgba(16,24,40,0.04);
+  --elevation-2: 0 8px 24px rgba(16,24,40,0.08);
+}
+
+/* Reset & base */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-family-primary);
+  color: var(--color-text-dark);
+  background: var(--color-bg-light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+}
+
+/* Container */
+.container { max-width: 1100px; margin: 28px auto; padding: 20px; }
+.page { max-width: 1100px; margin: 28px auto; padding: 12px; }
+.card { background: #fff; border: 1px solid var(--color-border); border-radius: 12px; padding: 16px; box-shadow: var(--elevation-1); }
+
+/* Typography */
+h1 { margin: 0 0 8px 0; font-size: 1.6rem; }
+.muted { color: rgba(46,46,46,0.6); font-size: 0.95rem; }
+
+/* Tables */
+.table { width:100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; }
+.table th, .table td { padding: 14px 16px; border-bottom: 1px solid var(--color-border); text-align: left; }
+.table thead th { background: #fafbfc; font-weight: 700; color: #555; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+.table tbody td { color: var(--color-text-dark); font-size: 0.95rem; }
+.table tbody tr:hover { background: #fafbfc; }
+
+/* Content header */
+.content-header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 16px; }
+.content-header h1 { margin:0; font-size:1.6rem; font-weight:700; }
+
+/* Buttons (global canonical) */
+button, input[type="submit"], a.btn, .btn, .action-btn, .btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 18px; border-radius: 10px; font-weight:700; font-size:0.95rem; cursor:pointer; text-decoration:none; transition: transform .16s ease, box-shadow .16s ease; }
+.btn-primary, .btn--primary, .action-view { background: linear-gradient(90deg, var(--color-gradient-start), var(--color-gradient-end)); color: var(--color-text-light); border: none; box-shadow: 0 10px 28px rgba(106,31,184,0.12); }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 18px 36px rgba(106,31,184,0.16); }
+.btn--secondary, .btn-secondary, .action-edit { background: #fff; color: var(--color-gradient-start); border: 1px solid rgba(106,31,184,0.08); padding: 10px 14px; border-radius:8px; text-decoration:none; font-weight:700; }
+.btn--secondary:hover, .btn-secondary:hover, .action-edit:hover { background: rgba(123,63,228,0.04); }
+.action-delete, .btn--danger { background:#fff; color:#dc3545; border:1px solid rgba(220,53,69,0.12); padding:10px 12px; border-radius:8px; }
+.action-delete:hover { background: rgba(220,53,69,0.06); }
+.btn-create { background: linear-gradient(90deg, var(--color-gradient-start), var(--color-gradient-end)); color: var(--color-text-light); padding: 10px 18px; border-radius: 12px; font-weight:800; }
+
+/* Forms */
+.form-group, .field, .form-group { margin-bottom:14px; }
+label, .form-group label { display:block; margin-bottom:6px; font-weight:600; color:var(--color-text-dark); }
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea { width:100%; padding:12px 14px; border-radius:8px; border:1px solid var(--color-border); background:#fafbfc; font-size:0.95rem; box-sizing:border-box; }
+input:focus, select:focus, textarea:focus { outline:none; border-color: var(--color-gradient-start); box-shadow: 0 0 0 4px rgba(123,63,228,0.06); background:#fff; }
+textarea { min-height:100px; resize:vertical; }
+
+/* Alerts */
+.alert { padding:10px 12px; border-radius:8px; margin-bottom:12px; font-weight:600; }
+.alert-danger { background:#fdecea; color:#912b2b; border:1px solid #f5c6c6; }
+.alert-success { background:#e8f6f9; color:#0b6b7a; border:1px solid #bfe8f3; }
+
+/* Navbar defaults */
+.navbar { background: linear-gradient(90deg, var(--color-gradient-start), var(--color-gradient-end)); color: var(--color-text-light); padding:12px 16px; border-radius:10px; box-shadow: var(--elevation-2); display:flex; justify-content:space-between; align-items:center; }
+.navbar a { color: var(--color-text-light); text-decoration:none; font-weight:700; }
+
+/* Utilities */
+.muted { color: rgba(46,46,46,0.6); }
+.card-small { padding: 12px; border-radius:10px; background:#fff; border:1px solid var(--color-border); box-shadow: var(--elevation-1); }
+
+/* Responsive tweaks */
+@media (max-width: 780px) { .content-header { flex-direction: column; align-items: stretch; gap: 10px; } .btn-create { width:100%; } }
+
+/* Estilos específicos para la vista de pacientes */
+
+/* Tabla principal */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table th,
+.table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e8ecf0;
+  text-align: left;
+}
+
+.table thead {
+  background: #fafbfc;
+}
+
+.table thead th {
+  font-weight: 700;
+  color: #555;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.table tbody td {
+  color: #1a1a1a;
+  font-size: 0.95rem;
+}
+
+.table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background: #fafbfc;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Acciones */
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Botones de acción */
+/* Buttons: moved to global in base.css to ensure exact consistency */
+.action-btn { display:inline-flex; align-items:center; gap:8px; }
+
+/* Estilo pill para navegación */
+.nav-pill {
+  background: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #555;
+  border: 1px solid #e8ecf0;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.nav-pill:hover {
+  background: #faf8ff;
+  color: #7b3fe4;
+  border-color: #d0d5dd;
+}
+
+/* Header de pacientes */
+.patients-header {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.patients-search {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.patients-search .search-input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #e8ecf0;
+  background: #fafbfc;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.patients-search .search-input::placeholder {
+  color: #999;
+}
+
+.patients-search .search-input:focus {
+  outline: none;
+  border-color: #7b3fe4;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(123, 63, 228, 0.1);
+}
+
+/* Lista de pacientes */
+.patients-list .table {
+  border-collapse: collapse;
+}
+
+.patients-list td,
+.patients-list th {
+  padding: 12px 14px;
+}
+
+/* Formulario */
+form .field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #1a1a1a;
+  font-size: 0.95rem;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field input[type="date"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e8ecf0;
+  background: #fafbfc;
+  font-size: 0.95rem;
+  color: #1a1a1a;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: #7b3fe4;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(123, 63, 228, 0.1);
+}
+
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Botones principales */
+.btn-primary {
+  background: linear-gradient(135deg, #7b3fe4, #6a2bd8);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(123, 63, 228, 0.3);
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #555;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: 1px solid #e8ecf0;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.btn-secondary:hover {
+  background: #fafbfc;
+  border-color: #d0d5dd;
+}
+
+/* Odontograma */
+#odontograma-canvas .tooth {
+  cursor: pointer;
+}
+
+#odontograma-canvas .tooth.active {
+  background: linear-gradient(135deg, #7b3fe4, #6a2bd8);
+  color: #fff;
+  border-color: rgba(123, 63, 228, 0.3);
+}
+
+/* Odontograma simple */
+.odont-arc {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.odont-row {
+  display: flex;
+  gap: 10px;
+}
+
+.tooth-simple {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 60px;
+  height: 76px;
+  border: 1px solid #e8ecf0;
+  border-radius: 8px;
+  background: #fafbfc;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tooth-simple:hover {
+  background: #fff;
+  border-color: #7b3fe4;
+  transform: translateY(-2px);
+}
+
+.tooth-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tooth-number {
+  font-size: 12px;
+  color: #555;
+  font-weight: 600;
+}
+
+.dot-red {
+  background: #dc2626;
+  color: #fff;
+}
+
+.dot-blue {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.dot-absent {
+  background: #fff;
+  color: #dc2626;
+  border: 2px solid #dc2626;
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+.dot-seal {
+  background: #10b981;
+  color: #fff;
+}
+
+.odont-sep {
+  height: 10px;
+}
+
+/* Leyenda del odontograma */
+.odont-legend {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 16px;
+  padding: 12px;
+  background: #fafbfc;
+  border-radius: 8px;
+  border: 1px solid #e8ecf0;
+}
+
+.odont-legend .item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #555;
+  font-weight: 500;
+}
+
+.odont-legend .swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+.odont-legend .swatch.caries {
+  background: #dc2626;
+}
+
+.odont-legend .swatch.restored {
+  background: #3b82f6;
+}
+
+.odont-legend .swatch.absent {
+  background: #fff;
+  border: 2px solid #dc2626;
+}
+
+.odont-legend .swatch.seal {
+  background: #10b981;
+}
+
+/* Tooth box con frame interno */
+.tooth-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 68px;
+  height: 84px;
+  border: 0;
+  background: transparent;
+  padding: 8px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.15s ease;
+}
+
+.tooth-box:hover {
+  transform: translateY(-3px);
+}
+
+.tooth-frame {
+  width: 44px;
+  height: 44px;
+  border: 2px solid #333;
+  border-radius: 2px;
+  position: relative;
+  box-sizing: border-box;
+  background: #fafbfc;
+}
+
+.tooth-frame:after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 7px;
+  right: 7px;
+  bottom: 7px;
+  border: 1px solid #333;
+  border-radius: 2px;
+}
+
+.tooth-overlay {
+  position: absolute;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 8px;
+}
+
+.overlay-ring-red {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 4px solid #dc2626;
+  box-sizing: border-box;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.1) inset;
+}
+
+.overlay-dot-blue {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #3b82f6;
+}
+
+.overlay-x-red {
+  color: #dc2626;
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.overlay-s-blue {
+  color: #3b82f6;
+  font-weight: 800;
+  font-size: 30px;
+}
+
+.tooth-number {
+  color: #555;
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.tooth-box.selected {
+  outline: 3px solid rgba(123, 63, 228, 0.3);
+  border-radius: 8px;
+}
+
+.tooth-overlay span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Menú contextual */
+.odont-context-menu {
+  position: absolute;
+  background: #fff;
+  border: 1px solid #e8ecf0;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  z-index: 9999;
+  min-width: 140px;
+  padding: 8px 0;
+}
+
+.odont-context-item {
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #1a1a1a;
+  transition: background 0.15s ease;
+}
+
+.odont-context-item:hover {
+  background: #faf8ff;
+  color: #7b3fe4;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .patients-search {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .patients-search .search-input {
+    width: 100%;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .action-btn {
+    min-width: auto;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .odont-arc {
+    gap: 8px;
+  }
+
+  .odont-row {
+    gap: 6px;
+  }
+
+  .tooth-simple,
+  .tooth-box {
+    width: 50px;
+    height: 68px;
+  }
+
+  .odont-legend {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}

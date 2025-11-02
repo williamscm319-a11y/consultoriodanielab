@@ -1,0 +1,216 @@
+/* Canonical unified stylesheet for the project */
+:root {
+  --color-primary: #7B3FE4;
+  --color-primary-dark: #6A2BD8;
+  --color-gradient-start: #7B3FE4;
+  --color-gradient-end: #6A2BD8;
+  --color-text-light: #ffffff;
+  --color-text-dark: #1a1a1a;
+  --color-bg-light: #F8F9FA;
+  --color-border: #e8ecf0;
+  --font-family-primary: 'Inter', 'Arial', sans-serif;
+  --border-radius-buttons: 10px;
+  --spacing-unit: 8px;
+  --elevation-1: 0 2px 8px rgba(16,24,40,0.04);
+  --elevation-2: 0 8px 24px rgba(16,24,40,0.08);
+}
+
+/* Reset & base */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-family-primary);
+  color: var(--color-text-dark);
+  background: var(--color-bg-light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+}
+
+/* Container */
+.container { max-width: 1100px; margin: 28px auto; padding: 20px; }
+.page { max-width: 1100px; margin: 28px auto; padding: 12px; }
+.card { background: #fff; border: 1px solid var(--color-border); border-radius: 12px; padding: 16px; box-shadow: var(--elevation-1); }
+
+/* Typography */
+h1 { margin: 0 0 8px 0; font-size: 1.6rem; }
+.muted { color: rgba(46,46,46,0.6); font-size: 0.95rem; }
+
+/* Tables */
+.table { width:100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; }
+.table th, .table td { padding: 14px 16px; border-bottom: 1px solid var(--color-border); text-align: left; }
+.table thead th { background: #fafbfc; font-weight: 700; color: #555; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+.table tbody td { color: var(--color-text-dark); font-size: 0.95rem; }
+.table tbody tr:hover { background: #fafbfc; }
+
+/* Content header */
+.content-header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 16px; }
+.content-header h1 { margin:0; font-size:1.6rem; font-weight:700; }
+
+/* Buttons (global canonical) */
+button, input[type="submit"], a.btn, .btn, .action-btn, .btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 18px; border-radius: 10px; font-weight:700; font-size:0.95rem; cursor:pointer; text-decoration:none; transition: transform .16s ease, box-shadow .16s ease; }
+.btn-primary, .btn--primary, .action-view { background: linear-gradient(90deg, var(--color-gradient-start), var(--color-gradient-end)); color: var(--color-text-light); border: none; box-shadow: 0 10px 28px rgba(106,31,184,0.12); }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 18px 36px rgba(106,31,184,0.16); }
+.btn--secondary, .btn-secondary, .action-edit { background: #fff; color: var(--color-gradient-start); border: 1px solid rgba(106,31,184,0.08); padding: 10px 14px; border-radius:8px; text-decoration:none; font-weight:700; }
+.btn--secondary:hover, .btn-secondary:hover, .action-edit:hover { background: rgba(123,63,228,0.04); }
+.action-delete, .btn--danger { background:#fff; color:#dc3545; border:1px solid rgba(220,53,69,0.12); padding:10px 12px; border-radius:8px; }
+.action-delete:hover { background: rgba(220,53,69,0.06); }
+.btn-create { background: linear-gradient(90deg, var(--color-gradient-start), var(--color-gradient-end)); color: var(--color-text-light); padding: 10px 18px; border-radius: 12px; font-weight:800; }
+
+/* Forms */
+.form-group, .field, .form-group { margin-bottom:14px; }
+label, .form-group label { display:block; margin-bottom:6px; font-weight:600; color:var(--color-text-dark); }
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea { width:100%; padding:12px 14px; border-radius:8px; border:1px solid var(--color-border); background:#fafbfc; font-size:0.95rem; box-sizing:border-box; }
+input:focus, select:focus, textarea:focus { outline:none; border-color: var(--color-gradient-start); box-shadow: 0 0 0 4px rgba(123,63,228,0.06); background:#fff; }
+textarea { min-height:100px; resize:vertical; }
+
+/* Alerts */
+.alert { padding:10px 12px; border-radius:8px; margin-bottom:12px; font-weight:600; }
+.alert-danger { background:#fdecea; color:#912b2b; border:1px solid #f5c6c6; }
+.alert-success { background:#e8f6f9; color:#0b6b7a; border:1px solid #bfe8f3; }
+
+/* Navbar defaults */
+.navbar { background: linear-gradient(90deg, var(--color-gradient-start), var(--color-gradient-end)); color: var(--color-text-light); padding:12px 16px; border-radius:10px; box-shadow: var(--elevation-2); display:flex; justify-content:space-between; align-items:center; }
+.navbar a { color: var(--color-text-light); text-decoration:none; font-weight:700; }
+
+/* Utilities */
+.muted { color: rgba(46,46,46,0.6); }
+.card-small { padding: 12px; border-radius:10px; background:#fff; border:1px solid var(--color-border); box-shadow: var(--elevation-1); }
+
+/* Responsive tweaks */
+@media (max-width: 780px) { .content-header { flex-direction: column; align-items: stretch; gap: 10px; } .btn-create { width:100%; } }
+
+@media (max-width: 800px) {
+  .dentists-header { flex-direction: column; align-items: stretch; gap: 10px; }
+  .dentist-card { flex-direction: row; }
+}
+
+/* Small utilities */
+/* Estilos para el módulo Odontólogos (dentists)
+   Este archivo mantiene las mismas reglas y valores que otros módulos (p.ej. patients.css)
+   para asegurar apariencia idéntica en todos los módulos. */
+
+/* Tabla principal (reusa el patrón global: .table) */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table th,
+.table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e8ecf0;
+  text-align: left;
+}
+
+.table thead {
+  background: #fafbfc;
+}
+
+.table thead th {
+  font-weight: 700;
+  color: #555;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.table tbody td {
+  color: #1a1a1a;
+  font-size: 0.95rem;
+}
+
+.table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background: #fafbfc;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Content header (coincide con global .content-header) */
+.content-header { display:flex; align-items:center; justify-content:space-between; gap: 12px; margin-bottom: 18px; }
+.content-header h1 { margin:0; font-size: 1.6rem; font-weight:800; color: var(--color-text-dark, #111); }
+.content-header .muted { margin-top:6px; color: rgba(46,46,46,0.65); }
+
+/* Botón crear (usa la misma clase global .btn-create) */
+.btn-create { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding: 10px 18px; border-radius: 12px; background: linear-gradient(90deg, var(--color-gradient-start), var(--color-gradient-end)); color: var(--color-text-light); font-weight:700; text-decoration:none; box-shadow: 0 8px 24px rgba(106,31,184,0.18); }
+.btn-create:hover { transform: translateY(-3px); box-shadow: 0 18px 36px rgba(106,31,184,0.22); }
+
+/* Acciones / botones de fila */
+.actions { display:flex; gap:8px; align-items:center; }
+.action-btn { display:inline-flex; align-items:center; gap:8px; }
+.btn--secondary, .btn-secondary { background: #fff; color: #555; padding: 10px 14px; border-radius: 8px; text-decoration: none; border: 1px solid #e8ecf0; font-weight:600; }
+.btn--secondary:hover, .btn-secondary:hover { background:#fafbfc; }
+.action-edit { background:#fff; color: var(--color-gradient-start); border:1px solid rgba(106,31,184,0.10); padding:10px 12px; border-radius:8px; text-decoration:none; font-weight:700; }
+.action-edit:hover { background: rgba(106,31,184,0.06); }
+.action-delete { background:#fff; color:#dc3545; border:1px solid rgba(220,53,69,0.12); padding:10px 12px; border-radius:8px; text-decoration:none; font-weight:700; }
+.action-delete:hover { background: rgba(220,53,69,0.06); }
+
+/* Formulario: reutiliza los estilos de otros módulos */
+.field { margin-bottom: 14px; }
+.field label { display:block; margin-bottom:8px; font-weight:600; color:#1a1a1a; }
+.field input[type="text"], .field input[type="email"], .field input[type="tel"], .field input[type="date"], .field select, .field textarea { width:100%; padding:12px 14px; border-radius:8px; border:1px solid #e8ecf0; background:#fafbfc; font-size:0.95rem; box-sizing:border-box; }
+.field input:focus, .field select:focus, .field textarea:focus { outline:none; border-color:#7b3fe4; background:#fff; box-shadow:0 0 0 3px rgba(123,63,228,0.1); }
+.field textarea { min-height:100px; resize:vertical; }
+
+/* Card and small utilities (consistent with base.css) */
+.card { background: #fff; border: 1px solid var(--color-border, #ced4da); border-radius: 10px; padding: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+.muted { color: rgba(46,46,46,0.6); }
+
+/* Dentist-specific card/avatar (kept small and matching other modules) */
+.dentist-card { background:#fff; border:1px solid #e8ecf0; border-radius:10px; padding:14px; display:flex; gap:12px; align-items:center; }
+.dentist-avatar { width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; color:#6a2bd8; background: linear-gradient(135deg,#f3eefc,#fafbff); border:1px solid #efeaf8; }
+.dentist-info h4 { margin:0; font-size:1rem; font-weight:700; }
+.dentist-info p { margin:0; font-size:0.9rem; color:#666; }
+
+/* Responsive adjustments */
+@media (max-width: 800px) {
+  .content-header { flex-direction: column; align-items: stretch; gap: 10px; }
+  .dentist-card { flex-direction: row; }
+  .btn-create { width:100%; justify-content:center; }
+}
+
+/* Empty state */
+.empty-state { text-align:center; padding:30px; color:#777; background:#fff; border:1px dashed #eceff3; border-radius:8px; }
+
+/* Página y contenedores */
+.page { width:100%; }
+.page .card { margin-bottom: 18px; }
+
+/* Form groups usados en create/edit/show */
+.form-group { margin-bottom: 14px; }
+.form-group label { display:block; margin-bottom:6px; font-weight:600; color:#1a1a1a; }
+.form-group input[type="text"], .form-group input[type="email"], .form-group input[type="tel"], .form-group select, .form-group textarea {
+  width:100%; padding:12px 14px; border-radius:8px; border:1px solid #e8ecf0; background:#fafbfc; font-size:0.95rem; box-sizing:border-box;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline:none; border-color:#7b3fe4; background:#fff; box-shadow:0 0 0 3px rgba(123,63,228,0.08); }
+
+/* Login-form and general form helpers */
+.login-form { max-width:720px; }
+.login-form .form-actions { display:flex; gap:10px; align-items:center; margin-top:10px; }
+
+/* Alerts */
+.alert { padding: 10px 14px; border-radius:8px; margin-bottom:12px; }
+.alert-danger { background: #fff5f5; color:#8a1f1f; border:1px solid rgba(220,53,69,0.08); }
+
+/* Links and misc */
+a { color: var(--color-gradient-start); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Breadcrumbs / small meta */
+.meta { font-size:0.9rem; color:#666; }
+
+/* Helpers for small screens */
+@media (max-width:480px) {
+  .card { padding: 12px; }
+  .table th, .table td { padding: 10px 12px; }
+}

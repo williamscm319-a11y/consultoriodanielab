@@ -1,0 +1,561 @@
+/* Canonical unified stylesheet for the project */
+:root {
+  --color-primary: #7B3FE4;
+  --color-primary-dark: #6A2BD8;
+  --color-gradient-start: #7B3FE4;
+  --color-gradient-end: #6A2BD8;
+  --color-text-light: #ffffff;
+  --color-text-dark: #1a1a1a;
+  --color-bg-light: #F8F9FA;
+  --color-border: #e8ecf0;
+  --font-family-primary: 'Inter', 'Arial', sans-serif;
+  --border-radius-buttons: 10px;
+  --spacing-unit: 8px;
+  --elevation-1: 0 2px 8px rgba(16,24,40,0.04);
+  --elevation-2: 0 8px 24px rgba(16,24,40,0.08);
+}
+
+/* Reset & base */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-family-primary);
+  color: var(--color-text-dark);
+  background: var(--color-bg-light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+}
+
+/* Container */
+.container { max-width: 1100px; margin: 28px auto; padding: 20px; }
+.page { max-width: 1100px; margin: 28px auto; padding: 12px; }
+.card { background: #fff; border: 1px solid var(--color-border); border-radius: 12px; padding: 16px; box-shadow: var(--elevation-1); }
+
+/* Controls & forms */
+label { display:block; margin-bottom:6px; font-weight:600; }
+input, select, textarea { width:100%; padding:12px; border-radius:8px; border:1px solid var(--color-border); }
+
+/* Utilities */
+.muted { color: rgba(46,46,46,0.6); }
+
+@media (max-width: 780px) { .btn-create { width:100%; } }
+
+/* Estilos para módulo Usuarios */
+
+/* Contenedor principal */
+.users-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Header de usuarios */
+.users-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.users-header h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+/* Tabla de usuarios */
+.users-list .table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e8ecf0;
+}
+
+.users-list th,
+.users-list td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e8ecf0;
+  background: #fff;
+}
+
+.users-list thead th {
+  background: #fafbfc;
+  color: #555;
+  font-weight: 700;
+  text-align: left;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.users-list tbody td {
+  color: #1a1a1a;
+  font-size: 0.95rem;
+}
+
+.users-list tbody tr {
+  transition: background 0.2s ease;
+}
+
+.users-list tbody tr:hover {
+  background: #fafbfc;
+}
+
+.users-list tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Campos del formulario */
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #1a1a1a;
+  font-size: 0.95rem;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="password"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e8ecf0;
+  background: #fafbfc;
+  font-size: 0.95rem;
+  color: #1a1a1a;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: #7b3fe4;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(123, 63, 228, 0.1);
+}
+
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Botones principales */
+.btn-primary {
+  background: linear-gradient(135deg, #7b3fe4, #6a2bd8);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(123, 63, 228, 0.3);
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #555;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: 1px solid #e8ecf0;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.btn-secondary:hover {
+  background: #fafbfc;
+  border-color: #d0d5dd;
+}
+
+/* Acciones en tabla */
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.action-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  min-width: 90px;
+  justify-content: center;
+}
+
+/* Botón Ver */
+.action-view {
+  background: linear-gradient(135deg, #7b3fe4, #6a2bd8);
+  color: #fff;
+  border: none;
+  box-shadow: 0 2px 8px rgba(123, 63, 228, 0.2);
+}
+
+.action-view:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(123, 63, 228, 0.3);
+}
+
+/* Botón Editar */
+.action-edit {
+  background: #fff;
+  color: #7b3fe4;
+  border: 1px solid #e8ecf0;
+}
+
+.action-edit:hover {
+  background: #faf8ff;
+  border-color: #7b3fe4;
+  transform: translateY(-2px);
+}
+
+/* Botón Eliminar */
+.action-delete {
+  background: #fff;
+  color: #dc2626;
+  border: 1px solid #fee;
+}
+
+.action-delete:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+  transform: translateY(-2px);
+}
+
+/* Focus accesible */
+.action-btn:focus {
+  outline: 3px solid rgba(123, 63, 228, 0.3);
+  outline-offset: 2px;
+}
+
+/* Formulario de usuarios */
+.users-form {
+  background: transparent;
+  padding: 0;
+  border-radius: 10px;
+}
+
+/* Roles de usuario */
+.user-role {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.user-role.admin {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.user-role.doctor {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.user-role.assistant {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.user-role.receptionist {
+  background: #f3e8ff;
+  color: #6b21a8;
+}
+
+/* Estado del usuario */
+.user-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.user-status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.user-status.active {
+  color: #10b981;
+}
+
+.user-status.active::before {
+  background: #10b981;
+}
+
+.user-status.inactive {
+  color: #8f98a8;
+}
+
+.user-status.inactive::before {
+  background: #8f98a8;
+}
+
+/* Avatar del usuario */
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7b3fe4, #6a2bd8);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+/* Info del usuario en card */
+.user-info-card {
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #e8ecf0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  margin-bottom: 20px;
+}
+
+.user-info-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e8ecf0;
+}
+
+.user-info-header .user-avatar {
+  width: 64px;
+  height: 64px;
+  font-size: 1.5rem;
+}
+
+.user-info-header .user-details h3 {
+  margin: 0 0 4px 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.user-info-header .user-details p {
+  margin: 0;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+/* Grid de formulario */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.form-grid .field-full {
+  grid-column: 1 / -1;
+}
+
+/* Permisos del usuario */
+.user-permissions {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #e8ecf0;
+}
+
+.user-permissions h3 {
+  margin: 0 0 16px 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.permissions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.permission-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: #fafbfc;
+  border-radius: 8px;
+  border: 1px solid #e8ecf0;
+}
+
+.permission-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.permission-item label {
+  margin: 0;
+  cursor: pointer;
+  font-weight: 500;
+  color: #1a1a1a;
+  font-size: 0.9rem;
+}
+
+/* Acciones del formulario */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e8ecf0;
+}
+
+/* Búsqueda de usuarios */
+.users-search {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.users-search .search-input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #e8ecf0;
+  background: #fafbfc;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.users-search .search-input::placeholder {
+  color: #999;
+}
+
+.users-search .search-input:focus {
+  outline: none;
+  border-color: #7b3fe4;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(123, 63, 228, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .users-container {
+    padding: 12px;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 14px;
+  }
+
+  .users-list thead {
+    display: none;
+  }
+
+  .users-list td {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+  }
+
+  .users-list td:first-child {
+    padding-top: 14px;
+    font-weight: 700;
+    color: #7b3fe4;
+  }
+
+  .users-list td:last-child {
+    padding-bottom: 14px;
+  }
+
+  .users-list tbody tr {
+    border-bottom: 2px solid #e8ecf0;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .action-btn {
+    min-width: auto;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .users-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    text-align: center;
+  }
+
+  .users-search {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .permissions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .user-info-header {
+    flex-direction: column;
+    text-align: center;
+  }
+}
